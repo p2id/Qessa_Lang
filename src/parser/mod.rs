@@ -4,7 +4,8 @@ use crate::ast::*;
 use crate::lexer::{Lexer, Spanned, Tok};
 use std::rc::Rc;
 
-const MAX_PARSE_DEPTH: usize = 128;
+// This budget counts recursive parser helper calls, not source-level nesting alone.
+const MAX_PARSER_CALL_DEPTH: usize = 128;
 
 pub struct Parser {
     toks: Vec<Spanned>,
@@ -45,9 +46,9 @@ impl Parser {
         &mut self,
         parse: impl FnOnce(&mut Self) -> Result<T, ParseError>,
     ) -> Result<T, ParseError> {
-        if self.depth >= MAX_PARSE_DEPTH {
+        if self.depth >= MAX_PARSER_CALL_DEPTH {
             return Err(ParseError {
-                msg: format!("maximum parser nesting depth ({MAX_PARSE_DEPTH}) exceeded"),
+                msg: format!("maximum parser call depth ({MAX_PARSER_CALL_DEPTH}) exceeded"),
                 line: self.cur().line,
                 col: self.cur().col,
             });
