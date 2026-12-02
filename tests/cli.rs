@@ -815,7 +815,7 @@ fn parser_rejects_excessively_nested_parentheses_with_a_diagnostic() {
 
     assert!(!output.status.success());
     assert!(
-        diagnostic.contains("maximum parser nesting depth"),
+        diagnostic.contains("maximum parser call depth"),
         "expected a nesting diagnostic, got:\n{diagnostic}"
     );
     assert!(!executable.exists());
@@ -846,7 +846,7 @@ fn parser_rejects_excessively_nested_unary_operators_with_a_diagnostic() {
 
     assert!(!output.status.success());
     assert!(
-        diagnostic.contains("maximum parser nesting depth"),
+        diagnostic.contains("maximum parser call depth"),
         "expected a nesting diagnostic, got:\n{diagnostic}"
     );
     assert!(!executable.exists());
@@ -899,7 +899,7 @@ fn parser_bounds_recursive_assignments_types_and_nested_blocks() {
             "{name}: compiler unexpectedly accepted excessive nesting"
         );
         assert!(
-            diagnostic.contains("maximum parser nesting depth"),
+            diagnostic.contains("maximum parser call depth"),
             "{name}: expected a nesting diagnostic, got:\n{diagnostic}"
         );
         assert!(
@@ -911,7 +911,7 @@ fn parser_bounds_recursive_assignments_types_and_nested_blocks() {
 
 
 #[test]
-fn parser_accepts_reasonably_nested_parentheses_below_the_limit() {
+fn parser_accepts_30_levels_of_parentheses_within_the_call_depth_budget() {
     let dir = TestDir::new();
     let source = dir.path().join("nested_but_valid.qs");
     let executable = dir.path().join("nested_but_valid");
